@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8">
+<!-- Capa de Reels 1080x1920 (fundo do ChatGPT em "Vídeos para postar/capas/"). Uso: capa-reels.html?c=curtida|perfil|anuncio|whatsapp|sitelento|abandonado|clinica|escritorio. Vídeo de case: fundo = celular recortado do próprio vídeo (6º item "cel") -->
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Kanit:wght@300;400;500;600&display=block" rel="stylesheet">
+<style>
+:root{--bg:#0D0D0D;--neon:#00FF00;--txt:#F2F2F2}
+html,body{margin:0;width:1080px;height:1920px;background:var(--bg);overflow:hidden}
+.fundo{position:absolute;left:0;top:300px;width:1080px}
+.fade{position:absolute;inset:0;background:linear-gradient(var(--bg) 0 300px,transparent 520px,transparent 1150px,rgba(13,13,13,.85) 1380px)}
+.logo{position:absolute;top:250px;left:50%;transform:translateX(-50%);height:46px}
+.t{position:absolute;top:1230px;left:0;right:0;text-align:center;font:400 74px/1.18 Michroma,sans-serif;color:var(--txt);letter-spacing:.01em}
+.pill{display:inline-grid;place-items:center;background:var(--neon);color:var(--bg);padding:.3em .5em;border-radius:999px;box-shadow:0 0 0 8px var(--bg),0 0 0 10px var(--neon),0 0 60px rgba(0,255,0,.45);transform:rotate(-2deg);margin-top:.35em}
+.pill>span{text-box:trim-both cap alphabetic;display:block}
+.cel{position:absolute;left:50%;top:345px;width:405px;transform:translateX(-50%) rotate(-3deg);border-radius:54px;box-shadow:0 0 0 3px #00FF00,0 0 70px rgba(0,255,0,.35),0 40px 80px rgba(0,0,0,.8)}
+.sub{position:absolute;top:1590px;left:0;right:0;text-align:center;font:300 34px Kanit,sans-serif;color:#bdbdbd}
+</style>
+<img class="fundo" id="f"><div class="fade"></div>
+<img class="logo" src="../imagens/materiais/logo-nome.png">
+<div class="t" id="t"></div><div class="sub" id="s"></div>
+<script>
+const C={
+ curtida:["fundo-curtida","CURTIDA NÃO","PAGA BOLETO","1.000 curtidas e 0 vendas?"],
+ perfil:["fundo-perfil","SEU PERFIL TEM","3 SEGUNDOS","pra não perder um cliente"],
+ anuncio:["fundo-anuncio","SEU ANÚNCIO ESTÁ","VAZANDO DINHEIRO","e a culpa não é do anúncio"],
+ whatsapp:["fundo-whatsapp","A VENDA MORRE","NO WHATSAPP","e o problema não é o anúncio",-450],
+ sitelento:["novas/fundo-site-lento","SEU SITE","ESPANTA CLIENTE","8 segundos e ele foi pro concorrente"],
+ abandonado:["novas/fundo-perfil-abandonado","PERFIL PARADO","CLIENTE PERDIDO","seu perfil é a sua vitrine"],
+ clinica:["celular-clinica","ESSA CLÍNICA","NÃO EXISTE","tudo aqui foi a Omni que fez",undefined,1],
+ escritorio:["celular-escritorio","ESSE ESCRITÓRIO","NÃO EXISTE","tudo aqui foi a Omni que fez",undefined,1]};
+const [f,a,b,s,y,cel]=C[new URLSearchParams(location.search).get("c")||"curtida"];
+if(y!==undefined)document.getElementById("f").style.top=y+"px"; // fundo com o objeto embaixo: sobe a imagem
+if(cel){document.getElementById("f").className="cel";document.querySelector(".fade").style.display="none"}
+document.getElementById("f").src="../Vídeos para postar/capas/"+f+".png";
+document.getElementById("t").innerHTML=a+'<br><span class="pill"'+(b.length>12?' style="font-size:.8em"':'')+'><span>'+b+'</span></span>';
+document.getElementById("s").textContent=s;
+if(a.length>13)document.getElementById("t").style.fontSize="64px"; // título longo não encosta na borda
+</script>

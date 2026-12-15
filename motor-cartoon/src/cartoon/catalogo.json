@@ -1,0 +1,727 @@
+{
+ "_leia": "BIBLIOTECA DO MOTOR 2D CARTOON. Antes de criar personagem, cenário, infográfico ou efeito, procure aqui. Se servir (mesmo mudando hora, roupa, pose ou expressão), REUSE. Só crie peça nova se nada servir, e depois registre aqui + em criarVideo.tsx (case) + no cérebro (Cerebro Claude/Biblioteca Cartoon 2D.md).",
+ "como_usar": "No roteiro.json de cada cena: cenario = chave abaixo; elenco = lista de {quem, x, y, alt, pose, expr}; hora; camera {z0,z1,fx,fy,x0,x1}. Ver exemplo: src/videos/cartoon_daniel6_final/roteiro.json",
+ "personagens": {
+  "abraao": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Patriarca muito idoso, barba branca, turbante claro, túnica bege-avermelhada e manto marrom (Gênesis 22)"
+  },
+  "isaque": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Filho adolescente de Abraão, cabelo escuro cacheado, túnica azul-clara e faixa azul"
+  },
+  "samaritano": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Viajante de cerca de 40 anos, barba preta, turbante listrado vermelho e creme, túnica mostarda e manto vinho"
+  },
+  "homem_ferido": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Viajante de barba castanha, túnica curta de linho suja e rasgada e escoriações discretas (Lucas 10)"
+  },
+  "levita": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Ajudante do templo, barba curta, gorro claro, túnica branca e faixa azul"
+  },
+  "ladrao": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Bandido de estrada, lenço escuro na cabeça, túnica marrom e cinto de couro. Usar expressão alerta."
+  },
+  "filho_prodigo": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Rapaz de cabelo castanho ondulado, túnica azul-real, faixa dourada, manto vermelho e sandálias (Lucas 15)"
+  },
+  "filho_trapos": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "O mesmo filho mais novo durante a fome, de túnica curta de linho bege remendado e sandálias simples"
+  },
+  "pai_prodigo": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Pai idoso da parábola, de cabelo e barba brancos, túnica creme, faixa e manto castanho-avermelhado"
+  },
+  "mulher_acusada": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Mulher jovem, cabelo escuro, véu bege caído sobre os ombros e túnica simples cinza-azulada (João 8)"
+  },
+  "zaqueu": {
+   "descricao": "Chefe dos cobradores de impostos de Jericó, baixo, de barba preta, turbante creme, manto vinho e túnica verde com listras douradas"
+  },
+  "pobre": {
+   "descricao": "Homem simples de barba grisalha, túnica curta de linho bege e manto de lã marrom gasta"
+  },
+  "davi_pastor": {
+   "descricao": "Davi ruivo, túnica curta de lã crua, sandálias e alforje de pastor"
+  },
+  "davi_armadura": {
+   "descricao": "Davi sob o capacete largo e a couraça de bronze de Saul"
+  },
+  "golias_filme": {
+   "descricao": "Golias, filisteu de barba preta, testa exposta sob as plumas, couraça de escamas, caneleiras e lança enorme"
+  },
+  "escudeiro_filme": {
+   "descricao": "Jovem escudeiro de Golias com saiote, plumas e grande escudo redondo"
+  },
+  "filisteu": {
+   "descricao": "Soldado do longa com plumas de cor terrosa, saiote de linho, escudo redondo e lança. Nos cartoons verticais, silhueta original"
+  },
+  "filisteu2": {
+   "descricao": "Soldado filisteu de pele mais clara, plumas e escudo azul-acinzentados"
+  },
+  "soldado_israel": {
+   "descricao": "Israelita de barba escura, túnica de areia, manto verde e lança"
+  },
+  "soldado_israel2": {
+   "descricao": "Israelita de pele mais clara, túnica de lã, manto castanho e lança"
+  },
+  "abinadabe": {
+   "descricao": "Irmão de Davi, barba castanha, túnica ocre e faixa verde-acinzentada"
+  },
+  "sama": {
+   "descricao": "Samá, irmão de Davi, cabelo castanho-avermelhado, túnica oliva e manto de terra"
+  },
+  "maria_madalena": {
+   "descricao": "Maria Madalena, cerca de 30 anos, véu bordô, túnica bege-rosada e olhos castanhos"
+  },
+  "maria_tiago": {
+   "descricao": "Maria, mãe de Tiago, cerca de 45 anos, véu azul-acinzentado e túnica marrom-clara"
+  },
+  "salome": {
+   "descricao": "Salomé, cerca de 40 anos, véu verde-oliva e túnica creme"
+  },
+  "joao_apostolo": {
+   "descricao": "João, cerca de 20 anos, cabelo curto ondulado, rosto sem barba, túnica azul-ardósia e manto ocre"
+  },
+  "tome": {
+   "descricao": "Tomé, cerca de 35 anos, barba cheia castanha, túnica verde-musgo e manto marrom"
+  },
+  "cleopas": {
+   "descricao": "Cléopas, cerca de 45 anos, barba grisalha curta, túnica de areia e manto terracota"
+  },
+  "anjo": {
+   "descricao": "Anjo jovem de cabelos dourados e túnica branca com barra dourada, sem asas"
+  },
+  "jesus_ressuscitado": {
+   "descricao": "Jesus ressuscitado, túnica branca, faixa dourada, sandálias e pequenas marcas nas mãos"
+  },
+  "soldado_romano": {
+   "descricao": "Legionário de pele morena clara, túnica vermelha, couraça de bronze, capacete com crista, escudo e lança"
+  },
+  "soldado_romano2": {
+   "descricao": "Legionário de pele morena escura, túnica vermelha, couraça de aço, capacete com crista, escudo e lança"
+  },
+  "jesus": {
+   "descricao": "Jesus, cabelo castanho-escuro longo, barba, túnica longa clara com barra dourada, faixa vermelha e sandálias"
+  },
+  "lazaro": {
+   "descricao": "Lázaro com véu, túnica longa e faixa diagonal em tons claros"
+  },
+  "marta": {
+   "descricao": "Marta, véu verde-oliva, túnica longa terracota e sandálias"
+  },
+  "maria_betania": {
+   "descricao": "Maria de Betânia, véu azul, túnica longa bege e sandálias"
+  },
+  "pedro": {
+   "descricao": "Pedro, cabelo grisalho, barba e túnica marrom com cinto ocre"
+  },
+  "discipulo": {
+   "descricao": "Discípulo genérico, cabelo escuro, barba e túnica verde-oliva"
+  },
+  "discipulo2": {
+   "descricao": "Discípulo genérico, cabelo castanho, barba e túnica roxa com cinto ocre"
+  },
+  "mulher2": {
+   "descricao": "Figurante com véu terracota, túnica longa verde-oliva e sandálias"
+  },
+  "sansao": {
+   "descricao": "Sansão jovem, pele morena, sete tranças castanho-escuras até a cintura, barba, olhos castanhos, túnica curta marrom-avermelhada, cinto de couro e sandálias"
+  },
+  "sansao_raspado": {
+   "descricao": "Sansão prisioneiro, calvo e com barba, olhos castanhos, túnica curta cinza, cinto de couro e sandálias"
+  },
+  "dalila": {
+   "descricao": "Dalila, cabelo preto longo sob véu roxo, olhos castanhos, túnica longa rosa-escuro com barra dourada e sandálias"
+  },
+  "noe": {
+   "descricao": "Noé idoso, pele morena, cabelo longo e barba brancos, olhos castanhos, túnica longa marrom-terra com barra bege, faixa bege atravessada e sandálias"
+  },
+  "filho_noe": {
+   "descricao": "Filho adulto de Noé, barba castanha, túnica longa verde-oliva e sandálias"
+  },
+  "filho_noe2": {
+   "descricao": "Filho adulto de Noé, barba preta e túnica longa azul-acinzentada"
+  },
+  "esposa_noe": {
+   "descricao": "Esposa idosa de Noé, cabelo longo cinza, véu bege, olhos castanhos, túnica longa vinho e sandálias"
+  },
+  "josue": {
+   "descricao": "Josué adulto, pele morena, cabelo e barba castanho-escuros, olhos castanhos, túnica ocre, faixa vermelho-escura atravessada e sandálias"
+  },
+  "sacerdote": {
+   "descricao": "Sacerdote de barba, turbante branco, túnica longa branca com barra e cinto azuis e sandálias"
+  },
+  "raabe": {
+   "descricao": "Raabe, cabelo longo, olhos castanhos, véu vermelho-escuro, túnica longa ocre-clara e sandálias"
+  },
+  "daniel": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Daniel adulto, cabelo/barba grisalhos, túnica índigo com barra dourada",
+   "poses": [
+    "em_pe",
+    "pergaminho",
+    "ajoelhado",
+    "costas",
+    "costas_ajoelhado"
+   ]
+  },
+  "daniel2": {
+   "descricao": "Daniel idoso: cabelo e barba brancos, pele morena-oliva, túnica índigo, faixa ocre, manto bege (o usado no vídeo final)",
+   "poses": [
+    "em_pe",
+    "ajoelhado",
+    "costas",
+    "sentado",
+    "sentado_lendo"
+   ]
+  },
+  "dario": {
+   "descricao": "Rei Dario, barba preta, coroa, manto púrpura"
+  },
+  "dario2": {
+   "descricao": "Rei Dario, barba grisalha, coroa dourada, manto carmim (o usado no vídeo final)",
+   "poses": [
+    "em_pe",
+    "sentado"
+   ]
+  },
+  "escriba": {
+   "descricao": "Escriba de túnica cinza-clara, sem barba",
+   "poses": [
+    "sentado",
+    "sentado_lendo"
+   ]
+  },
+  "sil": {
+   "descricao": "Figurante em silhueta roxa (conspiradores, presidentes, multidão)"
+  },
+  "sil2": {
+   "descricao": "Silhueta roxa com chapéu cônico (sátrapas acusadores)",
+   "poses": [
+    "costas"
+   ]
+  },
+  "_novo_personagem": "+1 entrada em FICHAS (Personagem.tsx): {pele, cabelo, barba?, coroa?, roupa, roupa2, cinto, manto?, chapeu?}. Qualquer humano novo é só uma ficha nova.",
+  "expressoes": [
+   "neutra",
+   "surpresa",
+   "serena",
+   "sereno",
+   "preocupada",
+   "alerta"
+  ],
+  "poses_todas": [
+   "em_pe",
+   "pergaminho",
+   "ajoelhado",
+   "costas",
+   "costas_ajoelhado",
+   "sentado",
+   "sentado_lendo",
+   "estende",
+   "braco_erguido"
+  ],
+  "extras_do_elenco": "olhar, olharY, flip, x1/y1/alt1 + t0/t1 (movimento do personagem durante a cena)",
+  "moises": {
+   "descricao": "Moisés idoso: cabelo e barba brancos, pele morena, túnica marrom, manto bege, cajado (prop cajado:true). Poses: em_pe, costas, braco_erguido (estende a mão sobre o mar)"
+  },
+  "farao": {
+   "descricao": "Faraó: coroa azul e dourada, manto azul, barba preta curta. Poses: sentado, em_pe"
+  },
+  "jonas": {
+   "descricao": "Jonas: meia-idade, cabelo e barba castanho-escuros, pele oliva, túnica verde-musgo com faixa marrom. Poses: todas (em_pe, costas, ajoelhado...)."
+  },
+  "marinheiro": {
+   "descricao": "Marinheiro: túnica azul-acinzentada, faixa vermelha, barba. Serve para qualquer tripulante/pescador."
+  },
+  "sadraque": {
+   "descricao": "Jovem hebreu, túnica azul (Daniel 3). Trio com mesaque (verde) e abednego (vinho), sem barba"
+  },
+  "mesaque": {
+   "descricao": "Jovem hebreu, túnica verde (Daniel 3)"
+  },
+  "abednego": {
+   "descricao": "Jovem hebreu, túnica vinho (Daniel 3)"
+  },
+  "nabuco": {
+   "descricao": "Rei Nabucodonosor: coroa dourada, túnica roxa, manto dourado, barba preta"
+  },
+  "jose": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "José jovem, túnica de muitas cores (listras)"
+  },
+  "jose_egito": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "José governador do Egito: branco, colar de ouro"
+  },
+  "jaco": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Jacó idoso, barba branca"
+  },
+  "irmao_jose": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "irmão de José, túnica ocre"
+  },
+  "irmao_jose2": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "irmão de José, túnica verde-oliva"
+  },
+  "comerciante": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "comerciante ismaelita com turbante"
+  },
+  "jo": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Jó rico, túnica púrpura"
+  },
+  "jo_feridas": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Jó com feridas e túnica rasgada"
+  },
+  "esposa_jo": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "esposa de Jó, véu azul-acinzentado"
+  },
+  "mensageiro": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "mensageiro descalço, apressado"
+  },
+  "jose_simples": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "José sem a túnica colorida (escravo/preso), túnica bege"
+  },
+  "elias": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "profeta Elias, manto de pelo"
+  },
+  "acabe": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "rei Acabe"
+  },
+  "jezabel": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "rainha Jezabel"
+  },
+  "judas": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Judas Iscariotes"
+  },
+  "sumo_sacerdote": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Caifás, sumo sacerdote"
+  },
+  "sacerdote_templo": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "sacerdote do templo"
+  },
+  "guarda_templo": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "guarda do templo"
+  },
+  "arao": {
+   "descricao": "Arão: irmão de Moisés, cabelo e barba grisalhos, túnica azul-acinzentada, faixa ocre, manto creme"
+  },
+  "paulo_livre": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Paulo apóstolo livre (sem corrente): calvo, barba escura, túnica marrom e manto bege. Antes da prisão (Atos 13-21). O paulo com corrente é o de Atos 27."
+  },
+  "ester": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Rainha Ester: jovem, cabelo longo escuro, coroa de ouro, túnica roxa longa com barra e colar dourados"
+  },
+  "mardoqueu": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Mardoqueu: barba e cabelo grisalhos, túnica de pano de saco (marrom-terra), luto"
+  },
+  "assuero": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Rei Assuero (Xerxes): coroa, barba preta, túnica carmim longa, manto dourado; use segura: \"cetro\""
+  },
+  "hama": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Hamã: oficial persa, turbante escuro, barba preta, túnica azul-noite com manto vinho"
+  },
+  "dra_marina": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Dentista moderna: jaleco branco aberto, calça azul, prancheta (Omni, 2026-12-14) — roupa moderna: campos calca, gravata, jaleco, oculosEscuros, maleta, prancheta, garrafa, rabo na Ficha"
+  },
+  "dr_paulo": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Advogado: terno azul-marinho, gravata vermelha, maleta — roupa moderna: campos calca, gravata, jaleco, oculosEscuros, maleta, prancheta, garrafa, rabo na Ficha"
+  },
+  "bia": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Dona de estúdio de pilates: rabo de cavalo ruivo, blusa rosa esportiva, garrafa d'água — roupa moderna: campos calca, gravata, jaleco, oculosEscuros, maleta, prancheta, garrafa, rabo na Ficha"
+  },
+  "vendedor": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "'Vendedor de milagre': óculos escuros, camisa amarela, gravata roxa, maleta preta — roupa moderna: campos calca, gravata, jaleco, oculosEscuros, maleta, prancheta, garrafa, rabo na Ficha"
+  },
+  "cliente_novo": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Rapaz moderno: cabelo cacheado, camiseta verde, calça jeans — roupa moderna: campos calca, gravata, jaleco, oculosEscuros, maleta, prancheta, garrafa, rabo na Ficha"
+  },
+  "amiga": {
+   "arquivo": "Personagem.tsx",
+   "descricao": "Moça moderna: cabelo loiro longo, blusa laranja, calça cinza — roupa moderna: campos calca, gravata, jaleco, oculosEscuros, maleta, prancheta, garrafa, rabo na Ficha"
+  }
+ },
+ "cenarios": {
+  "monte_moria": {
+   "arquivo": "Cenarios19.tsx",
+   "uso": "hora, altar, carneiro, subida. A subida troca o topo pela trilha e oculta o altar.",
+   "bom_para": "Abraão e Isaque no Moriá (Gênesis 22:1–14)"
+  },
+  "estrada_deserto": {
+   "arquivo": "Cenarios19.tsx",
+   "uso": "hora, pedras (rochedos laterais), jumento (à direita)",
+   "bom_para": "descida de Jerusalém a Jericó e socorro ao viajante (Lucas 10:30–34)"
+  },
+  "hospedaria": {
+   "arquivo": "Cenarios19.tsx",
+   "uso": "hora, jumento (amarrado à esquerda)",
+   "bom_para": "hospedaria à beira da estrada de Jericó (Lucas 10:34–35)"
+  },
+  "chiqueiro": {
+   "arquivo": "Cenarios18.tsx",
+   "uso": "Chiqueiro({ hora? }), dia por padrão. Curral na seca, cinco porcos e cocho com alfarrobas à esquerda, x 120–420, y 1640"
+  },
+  "casa_pai": {
+   "arquivo": "Cenarios18.tsx",
+   "uso": "CasaDoPai({ hora?, festa? }), dia e festa desligada por padrão. Porta em (260,1120), estrada para a corrida do pai e mesa lateral na festa"
+  },
+  "patio_templo": {
+   "arquivo": "Cenarios17.tsx",
+   "uso": "PatioTemplo({ hora?, pedras? }); manhã e pedras soltas por padrão"
+  },
+  "patio_sacerdote": {
+   "arquivo": "Cenarios17.tsx",
+   "uso": "PatioSacerdote({ galo_t?, fogueira? }); noite, fogueira por padrão; galo_t é a fração da cena em que começa o canto"
+  },
+  "barco_tempestade": {
+   "arquivo": "Cenarios17.tsx",
+   "uso": "BarcoTempestade({ tempestade?, calmo_t? }); tempestade por padrão; calmo_t é a fração da cena em que começa a bonança. Para o elenco, girar em (540,1600) com balancoBarco(frame, tempestade, quadroInicialDaBonanca)"
+  },
+  "vale": {
+   "arquivo": "Cenarios3.tsx",
+   "uso": "vale aberto; hora; poeira:true"
+  },
+  "encosta": {
+   "arquivo": "Cenarios3.tsx",
+   "uso": "encosta ao ar livre"
+  },
+  "templo": {
+   "arquivo": "Cenarios10.tsx",
+   "uso": "hora dia|tarde|por|noite; multidao_templo:true mostra filisteus no salão e no terraço; queda_t em segundos locais a 30 fps inicia o desabamento (poeira cobre cenário e elenco em 50 quadros); caido:true abre nos escombros com poeira assentada",
+   "bom_para": "Sansão entre as duas colunas do templo filisteu em Gaza (Juízes 16)"
+  },
+  "moinho": {
+   "arquivo": "Cenarios10.tsx",
+   "uso": "hora dia|tarde|por|noite; inclui Sansão acompanhando a ponta da trave durante o giro da mó; acrescente o soldado em elenco",
+   "bom_para": "Sansão prisioneiro trabalhando no moinho de Gaza (Juízes 16)"
+  },
+  "arca": {
+   "arquivo": "Cenarios9.tsx",
+   "uso": "hora dia|tarde|por|noite; fase obra|terra|diluvio|monte (padrão terra); em terra, animais:true traz seis pares pela rampa e porta_t inicia o fechamento da porta em segundos locais (20 quadros a 30 fps); chuva:true traz tempestade; pomba:true traz a pomba com ramo de oliveira à janela; arcoiris:true revela sete faixas nos primeiros 20 quadros",
+   "bom_para": "construção da arca, embarque dos animais, dilúvio, repouso em Ararate e aliança de Deus com Noé (Gênesis 6–9)"
+  },
+  "jerico": {
+   "arquivo": "Cenarios8.tsx",
+   "uso": "hora dia|tarde|por|noite; queda_t em segundos desde o início da cena (queda em 45 quadros a 30 fps); caida:true inicia nos escombros; cortejo:true mostra sete sacerdotes com shofares e quatro carregando a arca; raabe:true mantém de pé a casa com o cordão vermelho",
+   "bom_para": "voltas ao redor de Jericó, queda da muralha e livramento de Raabe (Josué 6)"
+  },
+  "quarto": {
+   "arquivo": "Cenarios.tsx",
+   "uso": "quarto com janela; hora manha|meio|tarde|noite|interior; janelaSil",
+   "bom_para": "oração, intimidade, passagem do dia (use 'fases')"
+  },
+  "rua": {
+   "arquivo": "Cenarios.tsx",
+   "uso": "rua e fachada; hora; feixe; danielJanela (alguém na janela)",
+   "bom_para": "espionagem, conspiradores, cidade"
+  },
+  "palacio": {
+   "arquivo": "Cenarios.tsx",
+   "uso": "fachada do palácio"
+  },
+  "mural": {
+   "arquivo": "Cenarios.tsx",
+   "uso": "mural/decreto na parede com personagem de costas",
+   "bom_para": "leis, avisos"
+  },
+  "sala": {
+   "arquivo": "Cenarios.tsx",
+   "uso": "sala do rei à noite; harpa, semDecreto, banco",
+   "bom_para": "insônia, jejum, aflição"
+  },
+  "mesa_topo": {
+   "arquivo": "Cenarios.tsx",
+   "uso": "vista de cima da mesa; seloT (estalo do selo)",
+   "bom_para": "assinar decreto"
+  },
+  "tapete_topo": {
+   "arquivo": "Cenarios.tsx",
+   "uso": "vista de cima de tapete"
+  },
+  "sala_lamp": {
+   "arquivo": "Cenarios2.tsx",
+   "uso": "quarto à luz de lamparina; janela true/false",
+   "bom_para": "gancho e callback do final"
+  },
+  "trono": {
+   "arquivo": "Cenarios2.tsx",
+   "uso": "sala do trono; hora noite|por|dia; selo_t",
+   "bom_para": "rei, decretos, aflição do rei"
+  },
+  "escada": {
+   "arquivo": "Cenarios2.tsx",
+   "uso": "escada subindo; personagem de costas com y1/alt1"
+  },
+  "mapa": {
+   "arquivo": "Cenarios2.tsx",
+   "uso": "mapa Babilônia–Jerusalém com rio Eufrates",
+   "bom_para": "direção da oração"
+  },
+  "organograma": {
+   "arquivo": "Cenarios2.tsx",
+   "uso": "120 sátrapas + 3 presidentes + Daniel",
+   "bom_para": "hierarquia, poder"
+  },
+  "cova_topo": {
+   "arquivo": "Cenarios2.tsx",
+   "uso": "vista de cima da cova dos leões",
+   "bom_para": "queda na cova"
+  },
+  "pedra_topo": {
+   "arquivo": "Cenarios2.tsx",
+   "uso": "pedra selada; selo_t",
+   "bom_para": "selar a cova"
+  },
+  "entrada_cova": {
+   "arquivo": "Cenarios2.tsx",
+   "uso": "entrada da cova ao amanhecer com a pedra"
+  },
+  "cova_dentro": {
+   "arquivo": "Cenarios2.tsx",
+   "uso": "dentro da cova, feixe de luz, leões",
+   "bom_para": "livramento"
+  },
+  "sala_dia": {
+   "arquivo": "Cenarios2.tsx",
+   "uso": "sala do rei de dia com escriba",
+   "bom_para": "decreto final"
+  },
+  "mapa_imperio": {
+   "arquivo": "Cenarios2.tsx",
+   "uso": "mapa do império escuro com pontos de luz",
+   "bom_para": "mensagem a todos os povos"
+  },
+  "info": {
+   "arquivo": "Info.tsx",
+   "uso": "infográfico: info.itens[{icone,label,texto?}] + info.ops ['→','×','=']",
+   "bom_para": "explicações no meio do vídeo (contas, passos, regras)"
+  },
+  "_novo_cenario": "novo componente em Cenarios3.tsx (mesmo estilo: tinta escura #1D1626 + <Textura/>) + 1 `case` em criarVideo.tsx + 1 linha aqui.",
+  "margem_mar": {
+   "arquivo": "Cenarios4.tsx",
+   "uso": "cenario: margem_mar · hora: tarde|noite|dia|manha · mar:false (vira deserto) · poeira:true (exército chegando) · nuvem:true (coluna de nuvem)",
+   "bom_para": "beira de mar, deserto, povo em fuga"
+  },
+  "mar_aberto": {
+   "arquivo": "Cenarios4.tsx",
+   "uso": "cenario: mar_aberto · hora · fecha:true (as águas se fecham) · carros:true (carros de guerra presos) · abre_t0/abre_t1 (fração: o mar se abre com vento leste)",
+   "bom_para": "travessia do Mar Vermelho; muros de água em perspectiva"
+  },
+  "mapa_exodo": {
+   "arquivo": "Cenarios4.tsx",
+   "uso": "cenario: mapa_exodo",
+   "bom_para": "Egito, deserto e Mar Vermelho com trajeto tracejado"
+  },
+  "navio": {
+   "arquivo": "Cenarios5.tsx",
+   "uso": "cenario: navio · hora · tempestade:true (chuva, raio, ondas altas, balanço) · respingo:<segundos> (alguém cai na água)",
+   "bom_para": "barcos, pescadores, Jonas, Paulo no naufrágio, discípulos no barco (com tempestade)"
+  },
+  "fundo_mar": {
+   "arquivo": "Cenarios5.tsx",
+   "uso": "cenario: fundo_mar · engolir:false desliga o peixe engolindo",
+   "bom_para": "debaixo d água; o grande peixe engolindo Jonas (peixe já visível no quadro 0)"
+  },
+  "ventre_peixe": {
+   "arquivo": "Cenarios5.tsx",
+   "uso": "cenario: ventre_peixe",
+   "bom_para": "dentro do peixe; lugar escuro com um feixe de luz (oração)"
+  },
+  "praia": {
+   "arquivo": "Cenarios5.tsx",
+   "uso": "cenario: praia · hora · peixe:true (o peixe devolve Jonas)",
+   "bom_para": "praias, beira-mar, mar da Galileia de dia, finais com pôr do sol"
+  },
+  "mapa_jonas": {
+   "arquivo": "Cenarios5.tsx",
+   "uso": "cenario: mapa_jonas",
+   "bom_para": "mapa Jope · Nínive · Társis (Deus mandou x Jonas fugiu)"
+  },
+  "campo_estatua": {
+   "arquivo": "Cenarios7.tsx",
+   "uso": "campo de Dura com estátua de ouro gigante; hora dia|tarde; curvados (multidão ajoelhada); multidao:false some com o povo",
+   "bom_para": "ídolos, decretos do rei, multidão"
+  },
+  "fornalha": {
+   "arquivo": "Cenarios7.tsx",
+   "uso": "fornalha ardente com boca em arco; dentro: 0 (só fogo) | 3 (três silhuetas andando) | 4 (+ quarto homem de luz)",
+   "bom_para": "fogo, prova, livramento"
+  },
+  "poco": {
+   "arquivo": "Cenarios11.tsx",
+   "uso": "cisterna seca de Dotã; dentro: true = vista de dentro olhando o céu",
+   "bom_para": "José jogado no poço (Gn 37)"
+  },
+  "prisao_egito": {
+   "arquivo": "Cenarios11.tsx",
+   "uso": "cela de pedra egípcia com feixe de luz",
+   "bom_para": "José preso"
+  },
+  "palacio_egito": {
+   "arquivo": "Cenarios11.tsx",
+   "uso": "salão do Faraó com colunas de papiro e trono à direita (x~760)",
+   "bom_para": "Faraó, José governador"
+  },
+  "celeiros": {
+   "arquivo": "Cenarios11.tsx",
+   "uso": "silos de grãos do Egito, Nilo e pirâmide; vazio: true = anos de fome",
+   "bom_para": "fartura e fome"
+  },
+  "fazenda": {
+   "arquivo": "Cenarios12.tsx",
+   "uso": "terra de Uz com rebanhos; vazia, dobro, fumaca",
+   "bom_para": "Jó rico, Jó perde tudo, Jó restaurado"
+  },
+  "casa_vento": {
+   "arquivo": "Cenarios12.tsx",
+   "uso": "casa de pedra no vento do deserto; queda_t desaba, caida = escombros",
+   "bom_para": "Jó 1:19 (usar com tremor)"
+  },
+  "cinzas": {
+   "arquivo": "Cenarios12.tsx",
+   "uso": "monte de cinzas fora da cidade, caco de telha",
+   "bom_para": "Jó com feridas"
+  },
+  "redemoinho": {
+   "arquivo": "Cenarios12.tsx",
+   "uso": "redemoinho de tempestade com luz forte",
+   "bom_para": "Deus fala a Jó (Jó 38)"
+  },
+  "carmelo": {
+   "arquivo": "Cenarios13.tsx",
+   "uso": "monte Carmelo; altar dois|elias, fogo_t, agua, chuva, nuvem, profetas",
+   "bom_para": "Elias, 1 Reis 18"
+  },
+  "ceia": {
+   "arquivo": "Cenarios14.tsx",
+   "uso": "sala da Última Ceia à noite; a mesa (CeiaFrente) fica por cima do elenco: personagens com pés y~1700",
+   "bom_para": "Última Ceia"
+  },
+  "getsemani": {
+   "arquivo": "Cenarios14.tsx",
+   "uso": "jardim de oliveiras à noite; tochas: true = multidão chegando",
+   "bom_para": "prisão de Jesus"
+  },
+  "sala_sacerdotes": {
+   "arquivo": "Cenarios14.tsx",
+   "uso": "palácio do sumo sacerdote; moedas: true = 30 moedas",
+   "bom_para": "Judas e os sacerdotes"
+  },
+  "sinai": {
+   "arquivo": "Cenarios15.tsx",
+   "uso": "cenario: sinai · hora · nuvem · relampago · fumaca · fogueira_longe · tendas · raios_sol",
+   "bom_para": "pé do Monte Sinai; Êx 19, 32, 34"
+  },
+  "sarca": {
+   "arquivo": "Cenarios15.tsx",
+   "uso": "cenario: sarca · hora · sandalias",
+   "bom_para": "sarça ardente que não se consome; Êx 3"
+  },
+  "rua_pascoa": {
+   "arquivo": "Cenarios15.tsx",
+   "uso": "cenario: rua_pascoa · pintar_t0/pintar_t1 (fração) · vento",
+   "bom_para": "1ª Páscoa, sangue nos batentes; Êx 12"
+  },
+  "deserto": {
+   "arquivo": "Cenarios15.tsx",
+   "uso": "cenario: deserto · hora · fogo (coluna de fogo) · povo (fila andando)",
+   "bom_para": "saída do Egito, coluna de nuvem/fogo; Êx 13"
+  },
+  "bezerro": {
+   "arquivo": "Cenarios15.tsx",
+   "uso": "cenario: bezerro · danca · altar",
+   "bom_para": "bezerro de ouro; Êx 32"
+  },
+  "topo_sinai": {
+   "arquivo": "Cenarios15.tsx",
+   "uso": "cenario: topo_sinai · tabuas · escrita_t0/escrita_t1 · quebradas",
+   "bom_para": "Deus escrevendo as tábuas; Êx 31"
+  },
+  "nilo": {
+   "arquivo": "Pragas.tsx",
+   "uso": "cenario: nilo · hora · sangue_t0/sangue_t1 · sangue_x/sangue_y",
+   "bom_para": "rio Nilo virando sangue; Êx 7"
+  },
+  "campo_egito": {
+   "arquivo": "Pragas.tsx",
+   "uso": "cenario: campo_egito · hora · destruido",
+   "bom_para": "campo egípcio (pragas); Êx 9–10"
+  },
+  "torre": {
+   "arquivo": "Cenarios20.tsx",
+   "uso": "torre de Babel em obra (zigurate de tijolos, rampas, andaimes, guindaste, operários subindo, forno de tijolos com fumaça, pilha de tijolos, pote de betume, casas da cidade); hora dia|tarde|por|noite; luz:true = raios do céu + nuvem no topo (o Senhor desce, sem mostrar Deus)",
+   "bom_para": "Torre de Babel (Gn 11), obras, cidades antigas da Mesopotâmia"
+  }
+ },
+ "icones_infografico": [
+  "pergaminho",
+  "orar",
+  "leao",
+  "sol",
+  "calendario",
+  "numero",
+  "carruagem",
+  "fogo",
+  "tijolo",
+  "betume"
+ ],
+ "efeitos_e_pecas": {
+  "Textura": "grão de tinta sobre o cenário",
+  "Halo": "brilho de lâmpada/janela",
+  "Estrelas": "céu noturno",
+  "Palmeira": "palmeira de fundo",
+  "Leao": "leão plano roxo (x, y, s, virado)",
+  "Reboco": "textura de parede",
+  "legenda": "legenda palavra a palavra amarela (automática)",
+  "texto_tela": "faixa amarela com texto (automática)",
+  "selo": "estalo do selo com som grave (selo_t)",
+  "fases": "manhã/meio-dia/tarde na mesma cena",
+  "cavalo": "Cavalo de lado desenhado (Info.tsx ícone carruagem e carruagens presas em mar_aberto). Carro de guerra = SEMPRE carruagem puxada por cavalo.",
+  "praga": {
+   "arquivo": "Pragas.tsx",
+   "uso": "na cena: \"praga\": {tipo: ras|mosquitos|moscas|gafanhotos|granizo|escuridao, t0, t1, densidade, luz_x} ou lista de pragas — desenhada por cima do elenco",
+   "bom_para": "as dez pragas do Egito"
+  },
+  "acoes": {
+   "arquivo": "../cinema/Acoes.tsx",
+   "uso": "no elenco: \"segura\": \"cajado|tabuas|...\" e \"acao\": {tipo: pegar|soltar|entregar|erguer (mantem, continua)|partir|apontar|abracar|ajoelhar|levantar|correr|virar|guardar|funda|cair|quebrar, obj, t0, t1, para, em, alvo}. Conferir com node tools/conferir_acoes.mjs <nome>",
+   "bom_para": "mãos e objetos (cajado, tábuas, pão, pedra…); tábuas quebrando (Êx 32)"
+  },
+  "cetro": "objeto de mão (cinema/Acoes.tsx): cetro de ouro do rei, segura: \"cetro\""
+ },
+ "som": "Voz: ElevenLabs Mark (voz_externa:true, ver Cerebro Historias Cartoons/Voz dos Vídeos.md); fallback edge-tts 0% a +10%. Trilha drone + vento + selo (cartoon_audio.py).",
+ "videos_feitos": "cartoon_daniel6 (Opção 1 antiga, 1:22),cartoon_janela_aberta (Opção 2, 1:51),cartoon_daniel6_final (junção das duas, com gancho-resumo e história completa),cartoon_moises_mar (Êxodo 14, 1º vídeo com narração clara + gancho forte + orientação) cartoon_jonas (Jonas 1 a 3, 1º vídeo no formato curto: máx. 1:30 e \"comente amém\" no fim), cartoon_babel (Gn 11, Torre de Babel, 2026-12-12), cartoon_eutico (At 20:7-12, Êutico, 2026-12-13; sala_lamp = cenáculo, rua com danielJanela = 3º andar), cartoon_ester (Et 4-5, Ester, 2026-12-14; trono = sala do rei, fx da câmera no rei)"
+}

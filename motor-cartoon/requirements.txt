@@ -1,0 +1,4 @@
+edge-tts
+numpy
+# opcional, só para conferir a pronúncia (tools/conferir_voz.py):
+# faster-whisper

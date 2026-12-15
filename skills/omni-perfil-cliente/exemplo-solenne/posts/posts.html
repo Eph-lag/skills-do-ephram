@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#f5efe7;--areia:#ecdcc8;--pessego:#e5c6a9;--terra:#a3482a;--acc:#e3a27f;--tinta:#2b1d16;--claro:#f6efe7}
+*{box-sizing:border-box;margin:0}
+body{background:#888;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:'Instrument Sans',sans-serif}
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--creme);color:var(--tinta)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.serif{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.02em;line-height:.88}
+.it{font-style:italic}
+.kick{font-size:21px;letter-spacing:.32em;text-transform:uppercase;font-weight:500}
+.assina{position:absolute;left:72px;bottom:64px;display:flex;align-items:center;gap:14px;font-size:20px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
+.assina i{width:20px;height:20px;border-radius:50%;border:5px solid currentColor}
+.leg{position:absolute;right:72px;bottom:64px;font-size:20px;letter-spacing:.3em;text-transform:uppercase;font-weight:500}
+.seta{width:64px;height:64px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:28px}
+b{font-weight:600}
+
+/* 1 melasma */
+#p1 .bg{object-position:60% 30%}
+#p1 .veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,29,22,.78) 0%,rgba(43,29,22,.45) 42%,rgba(43,29,22,0) 70%),linear-gradient(0deg,rgba(43,29,22,.55),rgba(0,0,0,0) 35%)}
+#p1 h1{position:absolute;left:60px;top:70px;font-size:250px;color:var(--claro)}
+#p1 .txt{position:absolute;left:72px;top:420px;width:440px;color:var(--claro)}
+#p1 .txt p:first-child{font-size:40px;line-height:1.15;text-transform:uppercase;font-weight:400;letter-spacing:.02em}
+#p1 .txt p+p{margin-top:34px;font-size:29px;line-height:1.4;color:#eadccd}
+#p1 .seta{position:absolute;left:72px;top:960px;color:var(--claro)}
+#p1 .assina,#p1 .leg{color:var(--claro)}
+
+/* 2 barreira */
+#p2 .bg{object-position:50% 20%}
+#p2 .veu{position:absolute;inset:0;background:linear-gradient(0deg,rgba(60,35,22,.5),rgba(0,0,0,0) 45%)}
+#p2 .topo{position:absolute;left:72px;top:72px;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+#p2 .pill{position:absolute;left:96px;top:560px;display:flex;gap:16px;align-items:center}
+#p2 .pill span{padding:12px 34px;border-radius:40px;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.22);backdrop-filter:blur(10px);color:#fff}
+#p2 .pill em{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;font-style:normal;color:var(--terra);font-size:26px}
+#p2 .vidro{position:absolute;left:96px;top:650px;width:760px;padding:44px 48px 50px;border-radius:30px;background:rgba(255,248,240,.24);border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(22px) saturate(1.2);color:#fff}
+#p2 .vidro .q{font-size:30px;line-height:1.3;text-transform:uppercase;letter-spacing:.02em}
+#p2 .vidro .ps{margin-top:30px;font-size:30px;text-transform:uppercase;letter-spacing:.04em}
+#p2 .vidro .serif{font-size:104px;margin-top:10px}
+#p2 .assina{color:#fff}#p2 .leg{color:#fff}
+
+/* 3 rejuvenescimento (dividido) */
+#p3{display:grid;grid-template-columns:48% 52%;background:#efe3d5}
+#p3 .foto{position:relative;overflow:hidden}
+#p3 .foto img{width:100%;height:100%;object-fit:cover;object-position:40% 30%}
+#p3 .lado{position:relative;padding:150px 64px 0 0}
+#p3 .estrela{position:absolute;right:80px;top:96px;font-size:56px;color:var(--terra)}
+#p3 .kick{padding-left:48px;color:var(--terra);font-weight:600;line-height:1.5}
+#p3 .linha{height:1.5px;background:var(--tinta);opacity:.5;margin:22px 0 30px}
+#p3 h2{font-size:178px;padding-left:40px;color:#8a5a3e}
+#p3 p{padding-left:48px;margin-top:46px;font-size:30px;line-height:1.38}
+#p3 .assina{left:auto;right:64px;font-size:18px;color:var(--tinta)}
+
+/* 4 laser */
+#p4 .bg{object-position:50% 50%}
+#p4 .veu{position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,29,22,.86) 0%,rgba(43,29,22,.55) 42%,rgba(43,29,22,0) 66%)}
+#p4 .arco{position:absolute;left:-180px;top:470px;width:1100px;height:1100px;border-radius:50%;border:3px solid rgba(246,239,231,.75)}
+#p4 .txt{position:absolute;left:72px;top:760px;color:var(--claro);width:960px}
+#p4 .txt .serif{font-size:118px;white-space:nowrap}
+#p4 .txt .serif span{color:var(--acc)}
+#p4 .txt p{margin-top:28px;font-size:30px;line-height:1.4;color:#eadccd;width:720px}
+#p4 .topo{position:absolute;left:72px;top:72px;color:var(--claro)}
+#p4 .seta{position:absolute;right:72px;top:640px;color:var(--claro)}
+#p4 .assina,#p4 .leg{color:var(--claro)}
+
+/* 5 a médica */
+#p5 .bg{object-position:50% 12%}
+#p5 .veu{position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,29,22,.88) 0%,rgba(43,29,22,.6) 32%,rgba(43,29,22,0) 58%)}
+#p5 .topo{position:absolute;left:72px;top:72px;color:var(--claro)}
+#p5 .txt{position:absolute;left:72px;right:72px;top:830px;color:var(--claro)}
+#p5 .txt .pre{font-size:34px}
+#p5 .txt .serif{font-size:150px;margin-top:10px}
+#p5 .txt .serif span{color:var(--acc)}
+#p5 .linha{height:1.5px;background:rgba(246,239,231,.5);margin:30px 0 24px}
+#p5 .txt .pos{font-size:28px;color:#eadccd;text-align:right}
+#p5 .assina,#p5 .leg{color:var(--claro)}
+.topo::before{content:'';position:absolute;left:-72px;top:-72px;width:1080px;height:230px;background:linear-gradient(180deg,rgba(43,29,22,.55),rgba(43,29,22,0));z-index:-1}
+.topo{z-index:1}
+#p2 .topo{text-shadow:none}
+
+/* 6 acne adulta (cartão creme no meio) */
+#p6 .bg{object-position:50% 30%}
+#p6 .veu{position:absolute;inset:0;background:rgba(43,29,22,.18)}
+#p6 .cartao{position:absolute;left:90px;right:90px;top:740px;background:var(--creme);padding:64px 64px 56px;color:var(--tinta)}
+#p6 .cartao .serif{font-size:170px;color:var(--tinta)}
+#p6 .cartao .serif span{color:var(--terra)}
+#p6 .cartao .sub{display:flex;justify-content:space-between;align-items:center;margin-top:26px;font-size:30px;text-transform:uppercase;letter-spacing:.03em}
+#p6 .cartao .mini{margin-top:26px;font-size:23px;line-height:1.5;color:#6b5546;border-top:1.5px solid rgba(43,29,22,.25);padding-top:20px}
+#p6 .assina,#p6 .leg{color:var(--claro)}
+</style></head><body>
+
+<section class="post" id="p1">
+  <img class="bg" src="img/manchas.png" alt="">
+  <div class="veu"></div>
+  <h1 class="serif">Melasma.</h1>
+  <div class="txt">
+    <p>Por que ele <b>volta</b> mesmo com tratamento?</p>
+    <p>Melasma não tem cura definitiva: tem <b>controle</b>. Clareadores, laser na dose certa e filtro solar <b>todos os dias</b>, inclusive dentro de casa.</p>
+  </div>
+  <div class="seta">→</div>
+  <div class="assina"><i></i>Solenne · Dermatologia</div>
+  <div class="leg">Arraste</div>
+</section>
+
+<section class="post" id="p2">
+  <img class="bg" src="img/hero-modelo.png" alt="">
+  <div class="veu"></div>
+  <div class="topo kick">Solenne · Dermatologia<br><span style="opacity:.6;font-size:17px">Jardins, São Paulo</span></div>
+  <div class="pill"><span class="kick">Sua pele</span><em>✦</em></div>
+  <div class="vidro">
+    <p class="q">“Dra., minha pele <b>não se adapta</b> a nenhum produto”</p>
+    <p class="ps">Pode ser a</p>
+    <p class="serif">barreira da pele <span class="it">danificada</span></p>
+  </div>
+  <div class="assina"><i></i>Solenne</div>
+  <div class="leg">Leia a legenda</div>
+</section>
+
+<section class="post" id="p3">
+  <div class="foto"><img src="img/rejuvenescimento.png" alt=""></div>
+  <div class="lado">
+    <div class="estrela">✦</div>
+    <p class="kick">Linhas e<br>firmeza:</p>
+    <div class="linha"></div>
+    <h2 class="serif">quando <span class="it">vale</span> tratar?</h2>
+    <p>Quando a pele perde firmeza no contorno do rosto, no pescoço ou ao redor dos olhos. O plano começa pela avaliação, <b>sem exagero</b> e no seu tempo.</p>
+  </div>
+  <div class="assina"><i></i>Solenne · Dermatologia</div>
+</section>
+
+<section class="post" id="p4">
+  <img class="bg" src="img/laser-rosto.jpg" alt="">
+  <div class="veu"></div>
+  <div class="arco"></div>
+  <div class="topo kick">Perguntas da consulta · 01</div>
+  <div class="txt">
+    <p class="serif">Laser no rosto <span class="it">dói?</span></p>
+    <p>Incomoda pouco: a sensação é de <b>calor leve e pontual</b>. Nas áreas mais sensíveis, a pele recebe anestésico em creme antes.</p>
+  </div>
+  <div class="seta">→</div>
+  <div class="assina"><i></i>Solenne · Dermatologia</div>
+  <div class="leg">Arraste</div>
+</section>
+
+<section class="post" id="p5">
+  <img class="bg" src="img/medica.png" alt="">
+  <div class="veu"></div>
+  <div class="topo kick">Solenne · Dermatologia · Jardins</div>
+  <div class="txt">
+    <p class="pre">Do diagnóstico ao retorno,</p>
+    <p class="serif">a <span class="it">mesma</span> dermatologista.</p>
+    <div class="linha"></div>
+    <p class="pos">Nenhuma aplicação é feita por outra pessoa.</p>
+  </div>
+  <div class="assina"><i></i>Solenne</div>
+  <div class="leg">Leia a legenda</div>
+</section>
+
+<section class="post" id="p6">
+  <img class="bg" src="img/acne.png" alt="">
+  <div class="veu"></div>
+  <div class="cartao">
+    <p class="serif">Acne <span class="it">adulta.</span></p>
+    <p class="sub"><span>Por que ela aparece depois dos 25?</span><span>→</span></p>
+    <p class="mini">Hormônios, estresse, cosméticos que obstruem os poros e rotina errada. Tem tratamento, e começa pela causa.</p>
+  </div>
+  <div class="assina"><i></i>Solenne · Dermatologia</div>
+  <div class="leg">Arraste</div>
+</section>
+</body></html>

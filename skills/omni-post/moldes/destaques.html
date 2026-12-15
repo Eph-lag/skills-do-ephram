@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Destaques do Instagram (time da Omni). ?s=1..5 = stories 1080x1920 ; ?capa=time|ephram|gabriel|rodrigo = capa 1080x1080 -->
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Kanit:wght@300;400;500;600&display=block" rel="stylesheet">
+<style>
+:root{--neon:#00FF00;--bg:#0D0D0D;--txt:#F2F2F2;--mut:#888}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Kanit',sans-serif;overflow:hidden}
+.st{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse 70% 40% at 50% 38%,#00ff0018,transparent 70%),var(--bg)}
+.logo{position:absolute;top:250px;left:50%;transform:translateX(-50%);height:44px}
+.foto{position:absolute;left:150px;top:370px;width:780px;height:820px;border-radius:40px;overflow:hidden;box-shadow:0 0 0 2px #00ff0055,0 0 80px #00ff0022}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,var(--bg) 100%);z-index:2}
+.nome{position:absolute;left:60px;right:60px;top:1120px;text-align:center;font:400 78px/1 'Michroma';text-transform:uppercase;z-index:3}
+.pill{position:absolute;left:0;right:0;top:1240px;display:flex;justify-content:center}
+.pill span{display:grid;place-items:center;background:var(--neon);color:var(--bg);font:400 30px/1 'Michroma';text-transform:uppercase;padding:22px 40px;border-radius:999px;box-shadow:0 0 0 7px var(--bg),0 0 0 9px var(--neon),0 0 50px #00ff0066}
+.chips{position:absolute;left:100px;right:100px;top:1370px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.chips span{display:grid;place-items:center;border:2px solid #3A3A3A;border-radius:999px;padding:13px 26px;font:300 28px/1 'Kanit'}
+.handle{position:absolute;left:0;right:0;bottom:250px;text-align:center;font:300 26px/1 'Kanit';color:var(--mut);letter-spacing:.04em}
+.tit{position:absolute;left:80px;right:80px;text-align:center;font:400 64px/1.2 'Michroma';text-transform:uppercase}
+.tit b{color:var(--neon);font-weight:400;text-shadow:0 0 24px #00ff0088}
+.sub{position:absolute;left:120px;right:120px;text-align:center;font:300 36px/1.45 'Kanit'}
+.sub b{font-weight:500;color:var(--neon)}
+.trio{position:absolute;left:0;right:0;top:820px;display:flex;justify-content:center;gap:36px}
+.trio div{text-align:center}
+.trio .c{width:270px;height:270px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--neon),0 0 40px #00ff0055;position:relative}
+.trio .c img,.capa .c img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.trio p{margin-top:28px;font:400 30px/1 'Michroma';text-transform:uppercase}
+.trio small{display:block;margin-top:12px;font:300 26px/1 'Kanit';color:var(--mut)}
+.cta{position:absolute;left:0;right:0;display:flex;justify-content:center}
+.cta span{display:grid;place-items:center;background:var(--neon);color:var(--bg);font:400 40px/1 'Michroma';text-transform:uppercase;padding:30px 56px;border-radius:999px;box-shadow:0 0 0 8px var(--bg),0 0 0 10px var(--neon),0 0 70px #00ff0077}
+.capa{position:relative;width:1080px;height:1080px;background:radial-gradient(circle at 50% 45%,#00ff0022,transparent 60%),var(--bg);display:grid;place-items:center}
+.capa .c{position:relative;width:720px;height:720px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 10px var(--bg),0 0 0 14px var(--neon),0 0 90px #00ff0066}
+.capa svg{width:520px;height:520px;filter:drop-shadow(0 0 30px #00ff00aa)}
+.obj{position:absolute;left:50%;transform:translateX(-50%);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 100%)}
+.num{position:absolute;left:0;right:0;top:950px;text-align:center;font:400 200px/1 'Michroma';color:transparent;-webkit-text-stroke:2px var(--neon);text-shadow:0 0 40px #00ff0044}
+.lista{position:absolute;left:100px;right:100px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.lista span{display:flex;align-items:center;gap:16px;font:300 46px/1.2 'Kanit'}
+.lista span::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon);flex:none}
+</style></head><body><div id="app"></div>
+<script>
+const P=new URLSearchParams(location.search), F='../imagens/materiais/time/', LOGO='../imagens/materiais/logo-nome.png';
+const T={
+ ephram:{n:'Ephram',r:'Tráfego & Estratégia',f:['Gestor de tráfego','Copywriter','Conteúdo estratégico','Web designer','Dev']},
+ gabriel:{n:'Gabriel Lira',r:'Social & Vídeo',f:['Social media','Editor de vídeos','Estrategista de vendas','Identidade visual','Web designer']},
+ rodrigo:{n:'Rodrigo',r:'Dev & IA',f:['Dev','Gestor de IA','Automação de agentes de IA','Landing pages e páginas de venda','Web designer']}
+};
+const ordem=['ephram','gabriel','rodrigo'], app=document.getElementById('app'), s=+P.get('s'), capa=P.get('capa');
+const handle='<div class="handle">@the.omni.mkt</div>', logo=`<img class="logo" src="${LOGO}">`;
+const pessoa=k=>{const p=T[k];return `<div class="st">${logo}<div class="foto"><img src="${F+k}.jpg"></div>
+ <div class="nome">${p.n}</div><div class="pill"><span>${p.r}</span></div>
+ <div class="chips">${p.f.map(x=>`<span>${x}</span>`).join('')}</div>${handle}</div>`};
+const icone='<svg viewBox="0 0 24 24" fill="none" stroke="#00FF00" stroke-width="1.1" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.4 3.4-5.2 6.5-5.2s5.7 1.8 6.5 5.2"/><circle cx="4.8" cy="9.6" r="2.2"/><path d="M1.5 17.5c.4-2.2 1.8-3.4 3.6-3.5"/><circle cx="19.2" cy="9.6" r="2.2"/><path d="M22.5 17.5c-.4-2.2-1.8-3.4-3.6-3.5"/></svg>';
+// ---- destaques "Serviços" (?d=servicos&s=1..4) e "Como funciona" (?d=como&s=1..7) ----
+const C='../imagens/materiais/conceitos/', d=P.get('d');
+const conceito=(o,top=330,h=600)=>`<img class="obj" src="${C}obj-${o}.png" style="top:${top}px;height:${h}px">`;
+const grupos=[
+ {t:'Pra sua marca<br><b>aparecer</b>',o:'celular',l:['Social media','Tráfego pago','Conteúdo estratégico','Copywriting','Design gráfico','Edição de vídeo','Identidade visual']},
+ {t:'Pra você<br><b>vender mais</b>',o:'ima',l:['Landing pages e páginas de venda','Sites','Funil de vendas','Automações e agentes de IA','Consultoria e imersão de vendas']}];
+const passos=[
+ {t:'Conversa',o:'placa',x:'A gente entende o seu negócio, o seu momento e <b>onde você quer chegar</b>.'},
+ {t:'Diagnóstico',o:'lupa',x:'Analisamos perfil, anúncios e funil para achar <b>o que trava</b> as suas vendas.'},
+ {t:'Plano',o:'caminho',x:'Montamos a estratégia: o que fazer, em que ordem e <b>com qual meta</b>.'},
+ {t:'Execução',o:'dominos',x:'O time coloca em prática: conteúdo, anúncios, páginas e <b>automações</b>.'},
+ {t:'Relatório',o:'alvo',x:'Todo mês você recebe os números e <b>o que vamos ajustar</b>.'}];
+const icones={servicos:'<svg viewBox="0 0 24 24" fill="none" stroke="#00FF00" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2M3 12.5h18M10.5 12.5v1.5h3v-1.5"/></svg>',
+ como:'<svg viewBox="0 0 24 24" fill="none" stroke="#00FF00" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6.5a3.5 3.5 0 0 0 0-7h-3a3.5 3.5 0 0 1 0-7H17"/></svg>'};
+const final=(t,x)=>`<div class="st">${logo}<div class="tit" style="top:560px;font-size:80px">${t}</div><div class="sub" style="top:930px;font-size:46px">${x}</div><div class="cta" style="top:1220px"><span style="font-size:46px">Chama no direct</span></div>${handle}</div>`;
+if(capa) app.innerHTML = capa==='time' ? `<div class="capa">${icone}</div>` : icones[capa] ? `<div class="capa">${icones[capa]}</div>` : `<div class="capa"><div class="c"><img src="${F+capa}.jpg"></div></div>`;
+else if(d==='servicos'){
+ if(s===1) app.innerHTML=`<div class="st">${logo}${conceito('cubo',300,820)}<div class="tit" style="top:1100px;font-size:84px">O que a<br><b>Omni</b> faz</div>
+  <div class="sub" style="top:1340px;font-size:46px">Todas as frentes do seu marketing<br>numa <b>agência só</b>.</div>${handle}</div>`;
+ else if(s<=3){const g=grupos[s-2]; app.innerHTML=`<div class="st">${logo}${conceito(g.o,300,560)}<div class="tit" style="top:850px;font-size:66px">${g.t}</div>
+  <div class="lista" style="top:1075px;gap:18px">${g.l.map(x=>`<span>${x}</span>`).join('')}</div>${handle}</div>`;}
+ else app.innerHTML=final('Qual desses<br>sua marca <b>precisa</b>?','Me conta no direct que a gente<br>monta o plano certo pra você.');
+}
+else if(d==='como'){
+ if(s===1) app.innerHTML=`<div class="st">${logo}${conceito('largada',300,820)}<div class="tit" style="top:1100px;font-size:60px">Como é trabalhar<br>com a <b>Omni</b></div>
+  <div class="sub" style="top:1340px;font-size:46px">5 passos, do primeiro papo<br>ao <b>resultado no relatório</b>.</div>${handle}</div>`;
+ else if(s<=6){const p=passos[s-2]; app.innerHTML=`<div class="st">${logo}${conceito(p.o,280,720)}<div class="num">${String(s-1).padStart(2,'0')}</div>
+  <div class="tit" style="top:1190px;font-size:80px">${p.t}</div><div class="sub" style="top:1320px;font-size:46px;left:90px;right:90px">${p.x}</div>${handle}</div>`;}
+ else app.innerHTML=final('Pronto pro<br><b>primeiro passo</b>?','O primeiro passo é uma conversa.<br>Sem compromisso.');
+}
+else if(s===1) app.innerHTML=`<div class="st">${logo}<div class="tit" style="top:470px">Quem faz a<br><b>Omni</b> acontecer</div>
+ <div class="trio">${ordem.map(k=>`<div><div class="c"><img src="${F+k}.jpg"></div><p>${T[k].n.split(' ')[0]}</p><small>${T[k].r}</small></div>`).join('')}</div>
+ <div class="sub" style="top:1340px">Um time. Todas as frentes do seu marketing<br>numa <b>agência só</b>.</div>${handle}</div>`;
+else if(s>=2&&s<=4) app.innerHTML=pessoa(ordem[s-2]);
+else app.innerHTML=`<div class="st">${logo}<div class="tit" style="top:640px">Agora você sabe<br>quem está <b>por trás</b>.</div>
+ <div class="sub" style="top:930px">Tráfego, conteúdo, vídeo, sites e IA:<br>o time inteiro cuidando da sua marca.</div>
+ <div class="cta" style="top:1180px"><span>Chama no direct</span></div>${handle}</div>`;
+</script></body></html>

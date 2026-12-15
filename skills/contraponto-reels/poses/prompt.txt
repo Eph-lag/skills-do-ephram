@@ -1,0 +1,22 @@
+Use your built-in image generation tool to create 14 PNG images of ONE original 2D cartoon character and save each one in the current working directory with the exact filename given. Do not write code to draw them; use the image generation tool.
+
+CHARACTER (identical in every image): a fluffy orange thought-cloud (#FF8A1F) with a thick dark-brown outline, two big white oval eyes with black pupils, an expressive mouth, thin orange arms with white 4-finger cartoon gloves. Flat vector style, soft shading, no text, no logo. Full body, centered, filling about 80% of a square 1024x1024 canvas. Solid flat pure green background #00FF00 (chroma key), no shadow on the background.
+
+First create pose_apontando_aberta.png. Then create every other image by EDITING that first image so the character stays exactly the same (same shape, colors, eyes, gloves); only the pose and the mouth change. For each pair, the "fechada" image must be the same as the "aberta" image with only the mouth changed.
+
+1. pose_apontando_aberta.png - right arm stretched out pointing to the side, confident look. Mouth open, talking.
+2. pose_apontando_fechada.png - same pose. Mouth closed, smirk.
+3. pose_bracos_aberta.png - both arms wide open to the sides, explaining. Mouth open, talking excitedly.
+4. pose_bracos_fechada.png - same pose. Mouth closed, smile.
+5. pose_queixo_aberta.png - one hand on the chin, eyes looking up, one eyebrow raised, doubtful. Mouth open, talking.
+6. pose_queixo_fechada.png - same pose. Mouth closed, twisted to one side.
+7. pose_cintura_aberta.png - both hands on the waist, firm posture, frowning. Mouth open, talking.
+8. pose_cintura_fechada.png - same pose. Mouth closed, serious.
+9. pose_punho_aberta.png - right fist raised above the head, excited. Mouth open, shouting a little.
+10. pose_punho_fechada.png - same pose. Mouth closed, determined smile.
+11. pose_espiando_aberta.png - character peeking in from the LEFT edge of the canvas: only the right half of the cloud visible, one eye and one gloved hand gripping the edge, curious. Mouth open, whispering.
+12. pose_espiando_fechada.png - same pose. Mouth closed, sly smile.
+13. pose_surpreso_aberta.png - both hands on the cheeks, eyes wide open, shocked. Mouth open in a big "O".
+14. pose_surpreso_fechada.png - same pose. Mouth closed, tight, astonished.
+
+When finished, list the 14 files.

@@ -1,0 +1,153 @@
+{
+ "fps": 30,
+ "total": 70.9,
+ "cenas": [
+  {
+   "n": 1,
+   "inicio": 0.0,
+   "dur": 3.3,
+   "voz": 2.576,
+   "voz_inicio": 0.25,
+   "clima": "impacto"
+  },
+  {
+   "n": 2,
+   "inicio": 3.3,
+   "dur": 2.9,
+   "voz": 2.18,
+   "voz_inicio": 3.55,
+   "clima": "tensao"
+  },
+  {
+   "n": 3,
+   "inicio": 6.2,
+   "dur": 3.2,
+   "voz": 2.53,
+   "voz_inicio": 6.45,
+   "clima": "tensao"
+  },
+  {
+   "n": 4,
+   "inicio": 9.4,
+   "dur": 2.6,
+   "voz": 1.878,
+   "voz_inicio": 9.65,
+   "clima": "tensao"
+  },
+  {
+   "n": 5,
+   "inicio": 12.0,
+   "dur": 3.4,
+   "voz": 2.736,
+   "voz_inicio": 12.25,
+   "clima": "suspense"
+  },
+  {
+   "n": 6,
+   "inicio": 15.4,
+   "dur": 3.4,
+   "voz": 2.056,
+   "voz_inicio": 15.65,
+   "clima": "calma"
+  },
+  {
+   "n": 7,
+   "inicio": 18.8,
+   "dur": 4.2,
+   "voz": 3.528,
+   "voz_inicio": 19.05,
+   "clima": "suspense"
+  },
+  {
+   "n": 8,
+   "inicio": 23.0,
+   "dur": 4.3,
+   "voz": 3.572,
+   "voz_inicio": 23.25,
+   "clima": "suspense"
+  },
+  {
+   "n": 9,
+   "inicio": 27.3,
+   "dur": 3.6,
+   "voz": 2.872,
+   "voz_inicio": 27.55,
+   "clima": "tensao"
+  },
+  {
+   "n": 10,
+   "inicio": 30.9,
+   "dur": 3.8,
+   "voz": 3.124,
+   "voz_inicio": 31.15,
+   "clima": "impacto"
+  },
+  {
+   "n": 11,
+   "inicio": 34.7,
+   "dur": 4.6,
+   "voz": 3.94,
+   "voz_inicio": 34.95,
+   "clima": "alegria"
+  },
+  {
+   "n": 12,
+   "inicio": 39.3,
+   "dur": 3.6,
+   "voz": 2.74,
+   "voz_inicio": 39.55,
+   "clima": "suspense"
+  },
+  {
+   "n": 13,
+   "inicio": 42.9,
+   "dur": 4.0,
+   "voz": 3.292,
+   "voz_inicio": 43.15,
+   "clima": "tensao"
+  },
+  {
+   "n": 14,
+   "inicio": 46.9,
+   "dur": 4.9,
+   "voz": 4.174,
+   "voz_inicio": 47.15,
+   "clima": "alegria"
+  },
+  {
+   "n": 15,
+   "inicio": 51.8,
+   "dur": 4.3,
+   "voz": 3.582,
+   "voz_inicio": 52.05,
+   "clima": "suspense"
+  },
+  {
+   "n": 16,
+   "inicio": 56.1,
+   "dur": 4.9,
+   "voz": 4.152,
+   "voz_inicio": 56.35,
+   "clima": "alegria"
+  },
+  {
+   "n": 17,
+   "inicio": 61.0,
+   "dur": 5.1,
+   "voz": 4.38,
+   "voz_inicio": 61.25,
+   "clima": "alegria"
+  },
+  {
+   "n": 18,
+   "inicio": 66.1,
+   "dur": 4.8,
+   "voz": 4.11,
+   "voz_inicio": 66.35,
+   "clima": "calma"
+  }
+ ],
+ "marcas": {
+  "selos": {}
+ }
+}

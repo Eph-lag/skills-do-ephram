@@ -1,0 +1,754 @@
+{
+ "nome": "cartoon_pedro_prisao",
+ "titulo": "As correntes caíram",
+ "tipo": "biblico",
+ "versiculo": "Atos 12:1-17",
+ "voz": "voicestudio",
+ "cenas": [
+  {
+   "texto_t": 0.15,
+   "cenario": "prisao_egito",
+   "hora": "noite",
+   "bloco": "gancho",
+   "clima": "impacto",
+   "dur": 2.8,
+   "narracao": "E se as suas correntes caíssem no meio da noite?",
+   "elenco": [
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "surpresa",
+     "x": 420,
+     "olhar": 1,
+     "pose": "ajoelhado",
+     "acao": {
+      "tipo": "levantar",
+      "t0": 0.25,
+      "t1": 0.7
+     }
+    },
+    {
+     "quem": "anjo",
+     "y": 1700,
+     "alt": 640,
+     "expr": "serena",
+     "x": 760,
+     "olhar": -1,
+     "flip": true,
+     "luz": true,
+     "acao": {
+      "tipo": "apontar",
+      "alvo": [
+       420,
+       1350
+      ],
+      "t0": 0.0,
+      "t1": 0.5
+     }
+    }
+   ],
+   "camera": {
+    "z0": 1.25,
+    "z1": 1.0,
+    "fx": 560,
+    "fy": 1350
+   },
+   "texto_tela": "AS CORRENTES CAÍRAM",
+   "texto_historia": false,
+   "n": 1
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "prisao_egito",
+   "hora": "noite",
+   "bloco": "gancho",
+   "clima": "tensao",
+   "dur": 2.6,
+   "narracao": "Pedro estava preso. De manhã, seria julgado.",
+   "elenco": [
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "preocupada",
+     "x": 480,
+     "olhar": 1,
+     "pose": "sentado"
+    },
+    {
+     "quem": "soldado_romano",
+     "y": 1740,
+     "alt": 620,
+     "expr": "neutra",
+     "x": 800,
+     "olhar": -1,
+     "flip": true
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.15,
+    "fx": 520,
+    "fy": 1350
+   },
+   "texto_tela": "PRESO",
+   "n": 2
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "palacio",
+   "hora": "dia",
+   "bloco": "escalada",
+   "clima": "tensao",
+   "dur": 2.8,
+   "narracao": "O rei Herodes já tinha matado Tiago com a espada.",
+   "elenco": [
+    {
+     "quem": "acabe",
+     "y": 1740,
+     "alt": 620,
+     "expr": "alerta",
+     "x": 540,
+     "olhar": 1,
+     "acao": {
+      "tipo": "apontar",
+      "alvo": [
+       900,
+       1300
+      ],
+      "t0": 0.1,
+      "t1": 0.8
+     }
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.12,
+    "fx": 540,
+    "fy": 1250
+   },
+   "texto_tela": "ATOS 12",
+   "n": 3
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "palacio",
+   "hora": "dia",
+   "bloco": "escalada",
+   "clima": "tensao",
+   "dur": 2.6,
+   "narracao": "Agora queria fazer o mesmo com Pedro.",
+   "elenco": [
+    {
+     "quem": "acabe",
+     "y": 1740,
+     "alt": 620,
+     "expr": "alerta",
+     "x": 420,
+     "olhar": 1
+    },
+    {
+     "quem": "soldado_romano2",
+     "y": 1740,
+     "alt": 620,
+     "expr": "neutra",
+     "x": 760,
+     "olhar": -1,
+     "flip": true
+    }
+   ],
+   "camera": {
+    "z0": 1.12,
+    "z1": 1.0,
+    "fx": 500,
+    "fy": 1250
+   },
+   "texto_tela": "PEDRO SERIA O PRÓXIMO",
+   "n": 4
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "prisao_egito",
+   "hora": "noite",
+   "bloco": "escalada",
+   "clima": "suspense",
+   "dur": 3.0,
+   "narracao": "Dezesseis soldados vigiavam Pedro, dia e noite.",
+   "elenco": [
+    {
+     "quem": "soldado_romano",
+     "y": 1740,
+     "alt": 620,
+     "expr": "neutra",
+     "x": 220,
+     "olhar": 1
+    },
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "preocupada",
+     "x": 540,
+     "olhar": 1,
+     "pose": "sentado"
+    },
+    {
+     "quem": "soldado_romano2",
+     "y": 1740,
+     "alt": 620,
+     "expr": "neutra",
+     "x": 860,
+     "olhar": -1,
+     "flip": true
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.08,
+    "fx": 540,
+    "fy": 1350
+   },
+   "texto_tela": "16 SOLDADOS",
+   "n": 5
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "sala",
+   "hora": "noite",
+   "bloco": "escalada",
+   "clima": "calma",
+   "dur": 3.4,
+   "narracao": "Mas a igreja orava por ele sem parar.",
+   "elenco": [
+    {
+     "quem": "maria_betania",
+     "y": 1740,
+     "alt": 620,
+     "expr": "serena",
+     "x": 320,
+     "olhar": 1,
+     "pose": "ajoelhado"
+    },
+    {
+     "quem": "discipulo",
+     "y": 1740,
+     "alt": 620,
+     "expr": "serena",
+     "x": 560,
+     "olhar": 1,
+     "pose": "ajoelhado"
+    },
+    {
+     "quem": "mulher2",
+     "y": 1740,
+     "alt": 620,
+     "expr": "serena",
+     "x": 800,
+     "olhar": -1,
+     "flip": true,
+     "pose": "ajoelhado"
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 1350
+   },
+   "texto_tela": "A IGREJA OROU",
+   "n": 6
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "prisao_egito",
+   "hora": "noite",
+   "bloco": "escalada",
+   "clima": "suspense",
+   "dur": 3.6,
+   "narracao": "Na última noite, aconteceu uma coisa que ninguém esperava.",
+   "elenco": [
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "serena",
+     "x": 540,
+     "olhar": 1,
+     "pose": "sentado"
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.18,
+    "fx": 540,
+    "fy": 1350
+   },
+   "texto_tela": "A ÚLTIMA NOITE",
+   "n": 7
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "prisao_egito",
+   "hora": "noite",
+   "bloco": "escalada",
+   "clima": "suspense",
+   "dur": 4.0,
+   "narracao": "Pedro dormia entre dois soldados, preso com duas correntes.",
+   "elenco": [
+    {
+     "quem": "soldado_romano",
+     "y": 1740,
+     "alt": 620,
+     "expr": "neutra",
+     "x": 260,
+     "olhar": 1
+    },
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "serena",
+     "x": 540,
+     "olhar": 1,
+     "pose": "sentado"
+    },
+    {
+     "quem": "soldado_romano2",
+     "y": 1740,
+     "alt": 620,
+     "expr": "neutra",
+     "x": 820,
+     "olhar": -1,
+     "flip": true
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 1300
+   },
+   "texto_tela": "DUAS CORRENTES",
+   "n": 8
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "prisao_egito",
+   "hora": "noite",
+   "bloco": "escalada",
+   "clima": "tensao",
+   "dur": 3.6,
+   "narracao": "Você dormiria tranquilo no lugar de Pedro? Comenta aí.",
+   "elenco": [
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "serena",
+     "x": 540,
+     "olhar": 1,
+     "pose": "sentado"
+    }
+   ],
+   "camera": {
+    "z0": 1.1,
+    "z1": 1.0,
+    "fx": 540,
+    "fy": 1350
+   },
+   "texto_tela": "COMENTA AÍ",
+   "n": 9
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "prisao_egito",
+   "hora": "noite",
+   "bloco": "virada",
+   "clima": "impacto",
+   "dur": 3.8,
+   "narracao": "De repente, um anjo apareceu. E uma luz encheu a cela!",
+   "elenco": [
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "surpresa",
+     "x": 400,
+     "olhar": 1,
+     "pose": "sentado"
+    },
+    {
+     "quem": "anjo",
+     "y": 1700,
+     "alt": 640,
+     "expr": "serena",
+     "x": 760,
+     "olhar": -1,
+     "flip": true,
+     "luz": true
+    }
+   ],
+   "camera": {
+    "z0": 1.2,
+    "z1": 1.0,
+    "fx": 600,
+    "fy": 1300
+   },
+   "texto_tela": "UM ANJO!",
+   "n": 10
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "prisao_egito",
+   "hora": "noite",
+   "bloco": "virada",
+   "clima": "alegria",
+   "dur": 4.4,
+   "narracao": "O anjo tocou Pedro e disse: Levante-se depressa! E as correntes caíram.",
+   "elenco": [
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "surpresa",
+     "x": 420,
+     "olhar": 1,
+     "pose": "ajoelhado",
+     "acao": {
+      "tipo": "levantar",
+      "t0": 0.45,
+      "t1": 0.8
+     }
+    },
+    {
+     "quem": "anjo",
+     "y": 1700,
+     "alt": 640,
+     "expr": "serena",
+     "x": 740,
+     "olhar": -1,
+     "flip": true,
+     "luz": true,
+     "acao": {
+      "tipo": "apontar",
+      "alvo": [
+       420,
+       1350
+      ],
+      "t0": 0.05,
+      "t1": 0.4
+     }
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 1300
+   },
+   "texto_tela": "LEVANTE-SE!",
+   "n": 11
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "prisao_egito",
+   "hora": "noite",
+   "bloco": "virada",
+   "clima": "suspense",
+   "dur": 3.6,
+   "narracao": "Pedro achou que era um sonho. Mas seguiu o anjo.",
+   "elenco": [
+    {
+     "quem": "anjo",
+     "y": 1700,
+     "alt": 640,
+     "expr": "serena",
+     "x": 380,
+     "olhar": 1,
+     "luz": true,
+     "x1": 200,
+     "t0": 0.3,
+     "t1": 1
+    },
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "surpresa",
+     "x": 700,
+     "olhar": 1,
+     "x1": 500,
+     "t0": 0.3,
+     "t1": 1
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 1300
+   },
+   "texto_tela": "SERIA UM SONHO?",
+   "n": 12
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "rua",
+   "hora": "noite",
+   "bloco": "virada",
+   "clima": "tensao",
+   "dur": 4.0,
+   "narracao": "Passaram pelos guardas. E o portão de ferro se abriu sozinho!",
+   "elenco": [
+    {
+     "quem": "soldado_romano",
+     "y": 1740,
+     "alt": 620,
+     "expr": "neutra",
+     "x": 150,
+     "olhar": 1
+    },
+    {
+     "quem": "anjo",
+     "y": 1700,
+     "alt": 640,
+     "expr": "neutra",
+     "x": 480,
+     "olhar": -1,
+     "flip": true,
+     "luz": true,
+     "x1": 300,
+     "t0": 0,
+     "t1": 1
+    },
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "surpresa",
+     "x": 780,
+     "olhar": -1,
+     "flip": true,
+     "x1": 600,
+     "t0": 0,
+     "t1": 1
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 1300
+   },
+   "texto_tela": "ABRIU SOZINHO",
+   "vida": {
+    "n": 2
+   },
+   "n": 13
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "rua",
+   "hora": "noite",
+   "bloco": "virada",
+   "clima": "alegria",
+   "dur": 4.6,
+   "narracao": "Na rua, o anjo sumiu. Pedro disse: Agora eu sei. Foi o Senhor que me livrou.",
+   "elenco": [
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "serena",
+     "x": 540,
+     "olhar": 1,
+     "pose": "braco_erguido"
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 1300
+   },
+   "texto_tela": "FOI O SENHOR",
+   "vida": {
+    "n": 3
+   },
+   "n": 14
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "rua",
+   "hora": "noite",
+   "bloco": "final",
+   "clima": "suspense",
+   "dur": 3.8,
+   "narracao": "Ele correu até a casa onde a igreja orava, e bateu na porta.",
+   "elenco": [
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "alerta",
+     "x": 800,
+     "olhar": -1,
+     "flip": true,
+     "x1": 520,
+     "t0": 0,
+     "t1": 0.6,
+     "acao": {
+      "tipo": "correr",
+      "t0": 0,
+      "t1": 0.6
+     }
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 1300
+   },
+   "texto_tela": "TOC, TOC",
+   "vida": {
+    "n": 2
+   },
+   "n": 15
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "sala",
+   "hora": "noite",
+   "bloco": "final",
+   "clima": "alegria",
+   "dur": 4.6,
+   "narracao": "A serva Rode reconheceu a voz de Pedro. De tanta alegria, esqueceu de abrir!",
+   "elenco": [
+    {
+     "quem": "mulher2",
+     "y": 1740,
+     "alt": 620,
+     "expr": "surpresa",
+     "x": 700,
+     "olhar": -1,
+     "flip": true,
+     "x1": 380,
+     "t0": 0.4,
+     "t1": 0.9,
+     "acao": {
+      "tipo": "correr",
+      "t0": 0.4,
+      "t1": 0.9
+     }
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 1300
+   },
+   "texto_tela": "ESQUECEU DE ABRIR",
+   "n": 16
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "sala",
+   "hora": "noite",
+   "bloco": "final",
+   "clima": "alegria",
+   "dur": 4.4,
+   "narracao": "Quando abriram, todos ficaram de boca aberta. A oração tinha sido respondida!",
+   "elenco": [
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "serena",
+     "x": 300,
+     "olhar": 1
+    },
+    {
+     "quem": "maria_betania",
+     "y": 1740,
+     "alt": 620,
+     "expr": "surpresa",
+     "x": 560,
+     "olhar": -1,
+     "flip": true
+    },
+    {
+     "quem": "discipulo",
+     "y": 1740,
+     "alt": 620,
+     "expr": "surpresa",
+     "x": 800,
+     "olhar": -1,
+     "flip": true
+    }
+   ],
+   "camera": {
+    "z0": 1,
+    "z1": 1.1,
+    "fx": 540,
+    "fy": 1300
+   },
+   "texto_tela": "ORAÇÃO RESPONDIDA",
+   "n": 17
+  },
+  {
+   "texto_t": 0.15,
+   "cenario": "prisao_egito",
+   "hora": "noite",
+   "bloco": "final",
+   "clima": "calma",
+   "dur": 3.8,
+   "narracao": "E você, que corrente Deus precisa quebrar na sua vida? Comente amém.",
+   "elenco": [
+    {
+     "quem": "pedro",
+     "y": 1740,
+     "alt": 620,
+     "expr": "surpresa",
+     "x": 420,
+     "olhar": 1,
+     "pose": "ajoelhado",
+     "acao": {
+      "tipo": "levantar",
+      "t0": 0.25,
+      "t1": 0.7
+     }
+    },
+    {
+     "quem": "anjo",
+     "y": 1700,
+     "alt": 640,
+     "expr": "serena",
+     "x": 760,
+     "olhar": -1,
+     "flip": true,
+     "luz": true,
+     "acao": {
+      "tipo": "apontar",
+      "alvo": [
+       420,
+       1350
+      ],
+      "t0": 0.0,
+      "t1": 0.5
+     }
+    }
+   ],
+   "camera": {
+    "z0": 1.25,
+    "z1": 1.0,
+    "fx": 560,
+    "fy": 1350
+   },
+   "texto_tela": "COMENTE AMÉM",
+   "n": 18
+  }
+ ]
+}

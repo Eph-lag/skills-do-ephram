@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Carrossel com imagem-conceito em todas as telas (em teste). Uso: carrossel-foto.html?s=1..10 . Regras: Cerebro Claude\Omni Marketing\Omni - Linha visual de posts.md -->
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Kanit:wght@300;400;500;600&display=block" rel="stylesheet">
+<style>
+:root{--bg:#0D0D0D;--neon:#00FF00;--mid:#009900;--txt:#F2F2F2;--mut:#888;--m:72px}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--bg)}
+.post{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--bg);color:var(--txt);font-family:'Kanit',sans-serif}
+.trim{text-box:trim-both cap alphabetic}
+.bar{position:absolute;left:var(--m);right:var(--m);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;z-index:5}
+.bar.top{top:64px}.bar.foot{bottom:64px}
+.bar>*{font:300 18px/1 'Kanit';letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.bar>:first-child{justify-self:start}.bar>:last-child{justify-self:end}
+.bar .logo{height:44px;justify-self:center}
+.bar .handle{display:flex;align-items:center;gap:16px;color:var(--txt);letter-spacing:.04em;text-transform:none;font-size:22px}
+.bar .handle i{width:48px;height:2px;background:var(--neon)}
+.bar .dots{display:flex;gap:8px;justify-self:center}.bar .dots i{width:8px;height:8px;border-radius:50%;background:#333}.bar .dots i.on{background:var(--neon)}
+.bar .go{color:var(--txt)}.bar .go b{color:var(--neon);font-weight:300}
+.obj{position:absolute;left:50%;transform:translateX(-50%);z-index:1;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 60%,transparent 100%)}
+.fade{position:absolute;left:0;right:0;top:var(--ft,730px);height:200px;background:linear-gradient(to bottom,transparent,var(--bg));z-index:2}
+.head{position:absolute;left:var(--m);right:var(--m);text-align:center;font-family:'Michroma';text-transform:uppercase;line-height:1.18;letter-spacing:-.01em;z-index:4}
+.head>span{display:block;white-space:nowrap}
+/* pílula: texto medido no centro (horizontal e vertical) */
+.pill{display:inline-grid!important;place-items:center;background:var(--neon);color:var(--bg);padding:.34em .5em;border-radius:999px;box-shadow:0 0 0 8px var(--bg),0 0 0 10px var(--neon);transform:rotate(-2deg);margin-top:.3em}
+.pill>span{text-box:trim-both cap alphabetic;display:block}
+.body{position:absolute;left:120px;right:120px;text-align:center;font:300 34px/1.45 'Kanit';z-index:4}
+.body b{font-weight:500;color:var(--neon)}
+.list{position:absolute;left:200px;right:120px;display:grid;gap:22px;font:300 34px/1.3 'Kanit';z-index:4}
+.list div{display:flex;align-items:center;gap:20px}.list i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--neon)}
+.bar .src{font:300 14px/1.3 'Kanit';letter-spacing:0;text-transform:none;color:#777;max-width:340px}
+.guide{position:absolute;left:0;right:0;top:1190px;height:2px;background:linear-gradient(90deg,var(--mid),var(--neon));z-index:3}
+.cta{position:absolute;left:0;right:0;top:1085px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:4}
+.cta .tag{display:inline-grid;place-items:center;background:none;color:var(--txt);font:600 26px/1 'Kanit';letter-spacing:.12em;text-transform:uppercase;padding:18px 36px;border-radius:999px;border:2px solid var(--txt)}
+.cta .tag>span{text-box:trim-both cap alphabetic}
+.cta .arr{color:var(--txt);font:300 48px/1 'Kanit'}
+.list.two{left:90px;right:90px;grid-template-columns:auto auto;justify-content:center;column-gap:56px;row-gap:30px;font-size:31px}
+</style></head><body><div class="post" id="post"></div>
+<script>
+const P=t=>`<span class="pill"><span>${t}</span></span>`;
+// [imagem, [top, largura], título, texto, fonte]
+const SA=[
+ ['obj-alvo-errou',[-330,800],['71% erraram',P('a meta.')],'A maioria das empresas não bateu a meta de marketing em 2024. O motivo <b>não é falta de esforço</b>.','Fonte: Panorama de Marketing e Vendas 2025 (RD Station), via E-Commerce Brasil'],
+ ['obj-celular',[-300,780],['O erro mais comum'],'Você posta, divulga, mas o cliente não aparece. E você <b>não sabe exatamente por quê</b>.'],
+ ['obj-moedas',[-330,800],['Isso te custa caro'],'Cada mês sem estratégia clara é faturamento que fica <b>com o concorrente</b>, não com você.'],
+ ['obj-calendario',[-330,800],['Presença vence','qualidade'],'Quem aparece <b>toda semana</b> ganha do concorrente melhor que só posta de vez em quando.'],
+ ['obj-coracao-carrinho',[-330,800],['Atrair não é vender'],'Curtidas e seguidores não pagam boleto. Sem um <b>caminho até a compra</b>, o post só entretém.'],
+ ['obj-escuro',[-330,800],['Sem métrica,','sem controle'],'Se você não sabe quantos clientes vieram de cada canal, está <b>investindo no escuro</b>.'],
+ ['obj-dominos',[-330,800],['Constância','bate talento'],'Um post genial isolado perde pra uma <b>sequência simples</b> publicada toda semana, sem falhar.'],
+ ['obj-cubo',[-420,840],['Marketing',P('não é sorte.')],'É processo: <b>atrair, converter, reter</b>. Quando falta uma etapa, o faturamento trava ali.'],
+ ['obj-alvo',[-330,800],['Resumo'],['Presença consistente &gt; post isolado.','Meça de onde vêm seus clientes.','Marketing é processo, não sorte.']],
+ ['obj-lupa',[-330,800],['Quer saber onde','seu funil trava?'],'Comenta <b>DIAGNÓSTICO</b> que te mostro os 3 pontos que mais travam o faturamento do seu negócio.']];
+const SB=[
+ ['obj-metade',[-330,800],['Metade do mercado',P('nem começou.')],'48% dos pequenos negócios do Brasil já pagaram por propaganda na internet. A outra metade, <b>inclusive seu concorrente</b>, ainda não.','Fonte: Sebrae, Pesquisa Pulso (9ª edição)'],
+ ['obj-ampulheta',[-330,800],['Isso não vai durar'],'Cada mês que passa, mais gente entra nesse espaço vazio. A vantagem de começar cedo <b>encolhe todo dia</b>.'],
+ ['obj-espera',[-330,800],['Esperar tem custo'],'Enquanto você espera "o momento certo", alguém no seu bairro já está <b>fechando os clientes</b> que seriam seus.'],
+ ['obj-moeda-unica',[-330,800],['Custa menos','do que parece'],'No Brasil, o clique em anúncio no Facebook e Instagram custa em média <b>uns 20 centavos de dólar</b>, cerca de 5 vezes menos que a média mundial.','Fonte: Superads, custo por clique no Brasil (2025–2026)'],
+ ['obj-cofrinho',[-330,800],['Não precisa','de fortuna'],'Dá pra testar com <b>R$20 a R$40 por dia</b> e já entender se o anúncio funciona pra você.'],
+ ['obj-peoes',[-330,800],['Quem chega','primeiro fica'],'O público que vê seu anúncio primeiro tende a <b>lembrar de você</b> quando finalmente decide comprar.'],
+ ['obj-caminho',[-330,800],['Esperar demais','tem um preço'],'Empresas que só reagem quando o concorrente já apareceu <b>gastam mais</b> pra recuperar o espaço perdido.'],
+ ['obj-alvo',[-330,800],['Começar certo',P('importa mais.')],'Não é sobre ser o primeiro a gastar. É sobre ser o primeiro a aparecer <b>com estratégia</b>.'],
+ ['obj-cubo',[-420,840],['Resumo'],['Metade do mercado ainda não anuncia.','O custo de entrada é baixo.','Quem começa cedo, é lembrado primeiro.']],
+ ['obj-largada',[-330,800],['Quer ser a marca','que aparece primeiro?'],'Comenta <b>COMEÇAR</b> que te mostro por onde dar o primeiro passo, sem gastar fortuna.']];
+const SC=[
+ ['obj-cronometro',[60,680],['Seu perfil tem',P('3 segundos.')],'É o tempo que alguém leva pra decidir se te segue ou vai embora. <b>O que ela vê nesse tempo?</b>'],
+ ['obj-avatar',[-330,800],['Bio que não explica'],'Se a pessoa não entende <b>em uma linha</b> o que você faz e pra quem, ela não segue.'],
+ ['obj-celular',[-300,780],['Feed sem padrão'],'Cada post com uma cara deixa o perfil <b>com jeito de amador</b>, mesmo quando o serviço é ótimo.'],
+ ['obj-vitrine',[-60,760],['Perfil é vitrine'],'Os primeiros posts do feed são a vitrine da loja. São eles que decidem <b>se a pessoa entra</b>.'],
+ ['obj-estrelas',[20,800],['Mostre prova'],'Depoimento, antes e depois, resultado de cliente. Isso convence <b>mais que qualquer promessa</b>.'],
+ ['obj-placa',[-60,760],['Diga o próximo passo'],'Link, botão de WhatsApp, "chama no direct". Sem caminho claro, <b>o interesse esfria</b>.'],
+ ['obj-ampulheta',[-330,800],['Responda rápido'],'Quem manda mensagem e espera um dia pela resposta <b>compra do concorrente</b>.'],
+ ['obj-cubo',[-420,840],['Perfil que',P('vende sozinho.')],'Quando bio, feed e prova se encaixam, o perfil <b>trabalha por você</b> o dia inteiro.'],
+ ['obj-alvo',[-330,800],['Resumo'],['Bio clara em uma linha.','Feed com padrão e prova.','Próximo passo sempre visível.']],
+ ['obj-lupa',[-330,800],['Quer que eu analise','o seu perfil?'],'Comenta <b>PERFIL</b> que te mostro os 3 ajustes que mais trazem cliente pro seu Instagram.']];
+const SP=[
+ ['obj-alvo-errou',[-330,800],['O erro que',P('trava suas vendas.')],'Não é o algoritmo. É uma coisa que quase todo negócio faz e <b>nem percebe</b>.'],
+ ['obj-ima',[20,760],['Atrair cliente',P('sem anúncio.')],'Dá, sim. Juntamos <b>3 jeitos simples</b> de trazer cliente só com conteúdo.'],
+ ['obj-lupa',[-330,800],['Antes de contratar',P('uma agência.')],'Faça essas <b>4 perguntas</b>. Elas evitam prejuízo.']];
+const SD=[
+ ['obj-anel',[-110,660],['Prazer, somos a',P('Omni.')],'Agência de marketing completa. Cuidamos de <b>todas as frentes</b> pra sua marca ser vista e vender.'],
+ ['obj-ima',[20,760],['Pra sua marca','aparecer'],['Social media','Tráfego pago','Conteúdo estratégico','Design gráfico','Edição de vídeo','Identidade visual']],
+ ['obj-vitrine',[-60,760],['Pra você','vender mais'],['Landing pages','Automações com IA','Sites','Agentes de IA','Páginas de venda','Consultoria de vendas','Funil de vendas','Imersão de vendas']],
+ ['obj-cubo',[-420,840],['Presença total.',P('Resultado real.')],'Chama no direct e descubra o <b>plano ideal</b> pro seu negócio.']];
+const SE=[
+ ['obj-caminho',[-330,800],['Como é trabalhar',P('com a Omni.')],'Sem mistério e sem enrolação. São <b>3 passos</b>.'],
+ ['obj-lupa',[-330,800],['1. Diagnóstico'],'Olhamos seu perfil, seu site e suas vendas e mostramos <b>onde está travando</b>.'],
+ ['obj-dominos',[-330,800],['2. Plano e execução'],'Montamos a estratégia e o time coloca em prática: <b>conteúdo, anúncios, site e vendas</b>.'],
+ ['obj-calendario',[-330,800],['3. Relatório todo mês'],'Você vê o que foi feito e o que trouxe de resultado. <b>Número, não achismo</b>.'],
+ ['obj-largada',[-330,800],['Pronto pra',P('começar?')],'Chama no direct e peça o seu <b>diagnóstico</b>.']];
+const SF=[
+ ['obj-avatar',[-330,800],['Seu negócio é bom,',P('mas ninguém vê?')],'Então esse perfil <b>é pra você</b>.'],
+ ['obj-escuro',[-330,800],['Os sinais'],['Serviço ótimo que pouca gente conhece.','Cliente chega frio e não fecha.','Rede social sem estratégia.','Venda só por indicação.']],
+ ['obj-peoes',[-330,800],['Seu concorrente','aparece primeiro'],'Mesmo sendo pior que você. Isso não é azar. <b>É posicionamento.</b>'],
+ ['obj-alvo',[-330,800],['A gente resolve',P('isso.')],'Chama no direct que a gente te mostra <b>por onde começar</b>.']];
+const SG=[
+ ['obj-pin',[-330,800],['Seu cliente procura',P('no Google.')],'Quando alguém busca "perto de mim", quem aparece no mapa <b>leva o cliente</b>. O seu negócio aparece?'],
+ ['obj-placa',[-60,760],['Perfil completo'],'Endereço, horário, telefone e fotos reais. Faltou informação, <b>o cliente passa reto</b>.'],
+ ['obj-estrelas',[20,800],['Avaliação vende'],'Peça avaliação a todo cliente satisfeito e <b>responda todas</b>, até as ruins. Quem vai comprar lê tudo.'],
+ ['obj-largada',[-330,800],['Quer aparecer','no mapa?'],'Comenta <b>GOOGLE</b> que te mando o passo a passo pra deixar seu perfil pronto. Ou chama no direct.']];
+const q=new URLSearchParams(location.search),c=q.get('c'),S={b:SB,c:SC,p:SP,d:SD,e:SE,f:SF,g:SG}[c]||SA;
+const n=+(q.get('s')||1),[img,[y,w],t,b,src]=S[n-1];
+const hasPill=t.join('').includes('pill'),headTop=(hasPill||t.length>1?790:830)+30+(c=='p'||(Array.isArray(b)&&b.length>6)?-100:0);
+const bodyTop=headTop+(hasPill?200:t.length>1?150:90);
+const dots=Array.from({length:10},(_,i)=>`<i class="${i==n-1?'on':''}"></i>`).join('');
+const bodyH=Array.isArray(b)?`<div class="list${b.length>4?' two':''}" style="top:${bodyTop+(b.length>4?24:0)}px">${b.map(x=>`<div><i></i><span>${x}</span></div>`).join('')}</div>`:`<p class="body" style="top:${bodyTop}px">${b}</p>`;
+document.getElementById('post').innerHTML=`<img class="obj" src="../imagens/materiais/conceitos/${img}.png" style="top:${y+30+(c=='p'||(Array.isArray(b)&&b.length>6)?-100:0)}px;width:${w}px"><div class="fade" style="${c=='p'?'--ft:630px':''}"></div>
+<div class="bar top">${src?`<span class="src">${src}</span>`:"<span></span>"}<img class="logo" src="../imagens/materiais/logo-nome.png"><span></span></div>
+<h1 class="head" data-max="56" style="top:${headTop}px">${t.map(l=>`<span>${l}</span>`).join('')}</h1>${bodyH}
+
+${c=='p'?'<div class="cta"><span class="tag"><span>Leia a legenda</span></span><span class="arr">↓</span></div>':''}<div class="bar foot"><span class="handle"><span class="trim">@the.omni.mkt</span></span><span></span>${c=='p'?'<span></span>':n<S.length?'<span class="go trim">Arraste <b>→</b></span>':'def'.includes(c)?'<span class="trim">Chama no direct</span>':'<span class="trim">Comenta ↓</span>'}</div>`;
+document.fonts.ready.then(()=>{document.querySelectorAll('.head').forEach(h=>{let s=+h.dataset.max;h.style.fontSize=s+'px';
+ const wd=()=>Math.max(...[...h.children].map(c=>{c.style.display='inline-block';const r=c.getBoundingClientRect().width;c.style.display='';return r}));
+ while(wd()>936&&s>20){s--;h.style.fontSize=s+'px'}});
+ const k=document.querySelector('.cta'),b=document.querySelector('.body');if(k&&b)k.style.top=(b.getBoundingClientRect().bottom+44)+'px'});
+</script></body></html>
